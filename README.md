@@ -1,4 +1,3 @@
-# Project-E-Commerce-
 # Fadzel E-Commerce
 
 ## Project Overview
