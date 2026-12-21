@@ -24,6 +24,7 @@ This project was developed to practice fundamental programming concepts, includi
 
 ## Author
 Muhammad Hazel Ibrahim
+Fadhl Abdul Hakim Arrazy
 
 ## Project Status
 Academic Project – Semester 1
