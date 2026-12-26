@@ -497,13 +497,6 @@ func main() {
 			}
 		}
 	}
-	if ongkir == "reguler" {
-		harga_ongkir = 4000
-	} else if ongkir == "sameday" {
-		harga_ongkir = 15000
-	} else if ongkir == "instant" {
-		harga_ongkir = 30000
-	}
 	fmt.Println()
 
 	if harga_total >= 150000 {
