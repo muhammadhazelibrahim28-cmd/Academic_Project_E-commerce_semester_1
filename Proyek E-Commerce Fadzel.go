@@ -1,7 +1,8 @@
 package main
 
-import ("fmt"
-		"strings"
+import (
+	"fmt"
+	"strings"
 )
 
 func main() {
@@ -28,7 +29,7 @@ func main() {
 	fmt.Println("Fadzel E-Commerce")
 	fmt.Println("========================")
 
-	for {
+	for category != "bayar" {
 		fmt.Println("Kategori")
 		fmt.Println("Makanan | Style | Skincare")
 		fmt.Println("========================")
@@ -36,141 +37,139 @@ func main() {
 		fmt.Print("Pilih Kategori (ketik bayar jika sudah): ")
 		fmt.Scan(&category)
 		category = strings.ToLower(category)
-		if category == "bayar" {
-			break
-		} else if category == "makanan" {
+
+		if category == "makanan" {
 			fmt.Println("===========================")
 			fmt.Println("Daftar Produk Kategori Makanan")
 			fmt.Println("===========================")
-			fmt.Println("1. Kopi      : Rp34.000")
-			fmt.Println("2. Cokelat   : Rp25.000")
-			fmt.Println("3. Yoghurt   : Rp27.000")
+			fmt.Println("1. Kopi       : Rp34.000")
+			fmt.Println("2. Cokelat    : Rp25.000")
+			fmt.Println("3. Yoghurt    : Rp27.000")
 
-			for {
-				fmt.Print("Pilih Produk (ketik selesai untuk ganti kategori): ")
+			product = ""
+			for product != "selesai" {
+				fmt.Print("Masukkan Nama Produk (ketik selesai untuk ganti kategori): ")
 				fmt.Scan(&product)
 				product = strings.ToLower(product)
-				if product == "selesai" {
-					break
 
-				} else if product == "kopi" {
+				if product == "kopi" {
 					if jumlah_kopi == 0 {
 						fmt.Println("Maaf Stok Kopi Habis")
-						continue
-					}
-					for {
-						var teks string
-						fmt.Print("Jumlah (Isi Hanya Angka): ")
-						fmt.Scan(&teks)
+					} else {
+						valid := false
+						for !valid {
+							var teks string
+							fmt.Print("Jumlah (Isi Hanya Angka): ")
+							fmt.Scan(&teks)
 
-						angka := true
-						jumlah = 0
-						for _, c := range teks {
-							if c < '0' || c > '9' {
-								angka = false
-								break
+							angka := true
+							jumlah = 0
+							for i := 0; i < len(teks) && angka; i++ {
+								if teks[i] < '0' || teks[i] > '9' {
+									angka = false
+								} else if jumlah <= 50 {
+									jumlah = jumlah*10 + int(teks[i]-'0')
+								}
 							}
-							if jumlah <= 50 {
-								jumlah = jumlah*10 + int(c-'0')
+
+							if !angka {
+								fmt.Println("Masukkan Hanya Angka lebih dari 0")
+							} else if jumlah < 1 || jumlah > 50 {
+								fmt.Println("Jumlah melebihi stok/input tidak valid")
+								fmt.Println("Stok toko :", jumlah_kopi)
+							} else if jumlah_kopi < jumlah {
+								fmt.Println("Maaf Stok hanya Tersisa", jumlah_kopi)
+							} else {
+								jumlah_kopi = jumlah_kopi - jumlah
+								valid = true
 							}
 						}
-
-						if !angka {
-							fmt.Println("Masukkan Hanya Angka")
-						} else if jumlah < 1 || jumlah > 50 {
-							fmt.Println("Maaf Stok Tidak Tersedia Silahkan Isi kembali")
-						} else if jumlah_kopi < jumlah {
-							fmt.Println("Maaf Stok hanya Tersisa", jumlah_kopi)
-						} else if jumlah_kopi >= jumlah {
-							jumlah_kopi = jumlah_kopi - jumlah
-							break
-						}
+						harga = 34000
+						harga_total += harga * jumlah
+						daftar += fmt.Sprintf("Kopi x%d : Rp%d\n", jumlah, harga*jumlah)
+						fmt.Println("Harga Kopi: Rp", harga, "x", jumlah)
+						fmt.Println("Total Pesanan: Rp", harga_total)
 					}
-					harga = 34000
-					harga_total += harga * jumlah
-					daftar += fmt.Sprintf("Kopi x%d : Rp%d\n", jumlah, harga*jumlah)
-					fmt.Println("Harga Kopi: Rp", harga, "x", jumlah)
-					fmt.Println("Total Pesanan: Rp", harga_total)
 
 				} else if product == "cokelat" {
 					if jumlah_cokelat == 0 {
 						fmt.Println("Maaf Stok Cokelat Habis")
-						continue
-					}
-					for {
-						var teks string
-						fmt.Print("Jumlah (Isi Hanya Angka): ")
-						fmt.Scan(&teks)
+					} else {
+						valid := false
+						for !valid {
+							var teks string
+							fmt.Print("Jumlah (Isi Hanya Angka): ")
+							fmt.Scan(&teks)
 
-						angka := true
-						jumlah = 0
-						for _, c := range teks {
-							if c < '0' || c > '9' {
-								angka = false
-								break
+							angka := true
+							jumlah = 0
+							for i := 0; i < len(teks) && angka; i++ {
+								if teks[i] < '0' || teks[i] > '9' {
+									angka = false
+								} else if jumlah <= 50 {
+									jumlah = jumlah*10 + int(teks[i]-'0')
+								}
 							}
-							if jumlah <= 50 {
-								jumlah = jumlah*10 + int(c-'0')
+
+							if !angka {
+								fmt.Println("Masukkan Hanya Angka lebih dari 0")
+							} else if jumlah < 1 || jumlah > 50 {
+								fmt.Println("Jumlah melebihi stok/input tidak valid")
+								fmt.Println("Stok toko :", jumlah_cokelat)
+							} else if jumlah_cokelat < jumlah {
+								fmt.Println("Maaf Stok hanya Tersisa", jumlah_cokelat)
+							} else {
+								jumlah_cokelat = jumlah_cokelat - jumlah
+								valid = true
 							}
 						}
-
-						if !angka {
-							fmt.Println("Masukkan Hanya Angka")
-						} else if jumlah < 1 || jumlah > 50 {
-							fmt.Println("Maaf Stok Tidak Tersedia Silahkan Isi kembali")
-						} else if jumlah_cokelat < jumlah {
-							fmt.Println("Maaf Stok hanya Tersisa", jumlah_cokelat)
-						} else if jumlah_cokelat >= jumlah {
-							jumlah_cokelat = jumlah_cokelat - jumlah
-							break
-						}
+						harga = 25000
+						harga_total += harga * jumlah
+						daftar += fmt.Sprintf("Cokelat x%d : Rp%d\n", jumlah, harga*jumlah)
+						fmt.Println("Harga Cokelat: Rp", harga, "x", jumlah)
+						fmt.Println("Total Pesanan: Rp", harga_total)
 					}
-					harga = 25000
-					harga_total += harga * jumlah
-					daftar += fmt.Sprintf("Cokelat x%d : Rp%d\n", jumlah, harga*jumlah)
-					fmt.Println("Harga Cokelat: Rp", harga, "x", jumlah)
-					fmt.Println("Total Pesanan: Rp", harga_total)
 
 				} else if product == "yoghurt" {
 					if jumlah_yoghurt == 0 {
 						fmt.Println("Maaf Stok Yoghurt Habis")
-						continue
-					}
-					for {
-						var teks string
-						fmt.Print("Jumlah (Isi Hanya Angka): ")
-						fmt.Scan(&teks)
+					} else {
+						valid := false
+						for !valid {
+							var teks string
+							fmt.Print("Jumlah (Isi Hanya Angka): ")
+							fmt.Scan(&teks)
 
-						angka := true
-						jumlah = 0
-						for _, c := range teks {
-							if c < '0' || c > '9' {
-								angka = false
-								break
+							angka := true
+							jumlah = 0
+							for i := 0; i < len(teks) && angka; i++ {
+								if teks[i] < '0' || teks[i] > '9' {
+									angka = false
+								} else if jumlah <= 50 {
+									jumlah = jumlah*10 + int(teks[i]-'0')
+								}
 							}
-							if jumlah <= 50 {
-								jumlah = jumlah*10 + int(c-'0')
+
+							if !angka {
+								fmt.Println("Masukkan Hanya Angka lebih dari 0")
+							} else if jumlah < 1 || jumlah > 50 {
+								fmt.Println("Jumlah melebihi stok/input tidak valid")
+								fmt.Println("Stok toko :", jumlah_yoghurt)
+							} else if jumlah_yoghurt < jumlah {
+								fmt.Println("Maaf Stok hanya Tersisa", jumlah_yoghurt)
+							} else {
+								jumlah_yoghurt = jumlah_yoghurt - jumlah
+								valid = true
 							}
 						}
-
-						if !angka {
-							fmt.Println("Masukkan Hanya Angka")
-						} else if jumlah < 1 || jumlah > 50 {
-							fmt.Println("Maaf Stok Tidak Tersedia Silahkan Isi kembali")
-						} else if jumlah_yoghurt < jumlah {
-							fmt.Println("Maaf Stok hanya Tersisa", jumlah_yoghurt)
-						} else if jumlah_yoghurt >= jumlah {
-							jumlah_yoghurt = jumlah_yoghurt - jumlah
-							break
-						}
+						harga = 27000
+						harga_total += harga * jumlah
+						daftar += fmt.Sprintf("Yoghurt x%d : Rp%d\n", jumlah, harga*jumlah)
+						fmt.Println("Harga Yoghurt: Rp", harga, "x", jumlah)
+						fmt.Println("Total Pesanan: Rp", harga_total)
 					}
-					harga = 27000
-					harga_total += harga * jumlah
-					daftar += fmt.Sprintf("Yoghurt x%d : Rp%d\n", jumlah, harga*jumlah)
-					fmt.Println("Harga Yoghurt: Rp", harga, "x", jumlah)
-					fmt.Println("Total Pesanan: Rp", harga_total)
 
-				} else {
+				} else if product != "selesai" {
 					fmt.Println("Produk Tidak Tersedia")
 				}
 			}
@@ -178,135 +177,134 @@ func main() {
 			fmt.Println("=====================================")
 			fmt.Println("Daftar Produk Category Style Tersedia")
 			fmt.Println("=====================================")
-			fmt.Println("1. Topi      : Rp120.000")
-			fmt.Println("2. Kaos      : Rp145.000")
-			fmt.Println("3. Sepatu    : Rp630.000")
+			fmt.Println("1. Topi       : Rp120.000")
+			fmt.Println("2. Kaos       : Rp145.000")
+			fmt.Println("3. Sepatu     : Rp630.000")
 
-			for {
-				fmt.Print("Pilih Produk (ketik selesai untuk ganti kategori): ")
+			product = ""
+			for product != "selesai" {
+				fmt.Print("Masukkan Nama Produk (ketik selesai untuk ganti kategori): ")
 				fmt.Scan(&product)
 				product = strings.ToLower(product)
-				if product == "selesai" {
-					break
 
-				} else if product == "topi" {
+				if product == "topi" {
 					if jumlah_topi == 0 {
 						fmt.Println("Maaf Stok Topi Habis")
-						continue
-					}
-					for {
-						var teks string
-						fmt.Print("Jumlah (Isi Hanya Angka): ")
-						fmt.Scan(&teks)
+					} else {
+						valid := false
+						for !valid {
+							var teks string
+							fmt.Print("Jumlah (Isi Hanya Angka): ")
+							fmt.Scan(&teks)
 
-						angka := true
-						jumlah = 0
-						for _, c := range teks {
-							if c < '0' || c > '9' {
-								angka = false
-								break
+							angka := true
+							jumlah = 0
+							for i := 0; i < len(teks) && angka; i++ {
+								if teks[i] < '0' || teks[i] > '9' {
+									angka = false
+								} else if jumlah <= 50 {
+									jumlah = jumlah*10 + int(teks[i]-'0')
+								}
 							}
-							if jumlah <= 50 {
-								jumlah = jumlah*10 + int(c-'0')
+
+							if !angka {
+								fmt.Println("Masukkan Hanya Angka lebih dari 0")
+							} else if jumlah < 1 || jumlah > 50 {
+								fmt.Println("Jumlah melebihi stok/input tidak valid")
+								fmt.Println("Stok toko :", jumlah_topi)
+							} else if jumlah_topi < jumlah {
+								fmt.Println("Maaf Stok hanya Tersisa", jumlah_topi)
+							} else {
+								jumlah_topi = jumlah_topi - jumlah
+								valid = true
 							}
 						}
-
-						if !angka {
-							fmt.Println("Masukkan Hanya Angka")
-						} else if jumlah < 1 || jumlah > 50 {
-							fmt.Println("Maaf Stok Tidak Tersedia Silahkan Isi kembali")
-						} else if jumlah_topi < jumlah {
-							fmt.Println("Maaf Stok hanya Tersisa", jumlah_topi)
-						} else if jumlah_topi >= jumlah {
-							jumlah_topi = jumlah_topi - jumlah
-							break
-						}
+						harga = 120000
+						harga_total += harga * jumlah
+						daftar += fmt.Sprintf("Topi x%d : Rp%d\n", jumlah, harga*jumlah)
+						fmt.Println("Harga Topi: Rp", harga, "x", jumlah)
+						fmt.Println("Total Pesanan: Rp", harga_total)
 					}
-					harga = 120000
-					harga_total += harga * jumlah
-					daftar += fmt.Sprintf("Topi x%d : Rp%d\n", jumlah, harga*jumlah)
-					fmt.Println("Harga Topi: Rp", harga, "x", jumlah)
-					fmt.Println("Total Pesanan: Rp", harga_total)
 
 				} else if product == "kaos" {
 					if jumlah_kaos == 0 {
 						fmt.Println("Maaf Stok Kaos Habis")
-						continue
-					}
-					for {
-						var teks string
-						fmt.Print("Jumlah (Isi Hanya Angka): ")
-						fmt.Scan(&teks)
+					} else {
+						valid := false
+						for !valid {
+							var teks string
+							fmt.Print("Jumlah (Isi Hanya Angka): ")
+							fmt.Scan(&teks)
 
-						angka := true
-						jumlah = 0
-						for _, c := range teks {
-							if c < '0' || c > '9' {
-								angka = false
-								break
+							angka := true
+							jumlah = 0
+							for i := 0; i < len(teks) && angka; i++ {
+								if teks[i] < '0' || teks[i] > '9' {
+									angka = false
+								} else if jumlah <= 50 {
+									jumlah = jumlah*10 + int(teks[i]-'0')
+								}
 							}
-							if jumlah <= 50 {
-								jumlah = jumlah*10 + int(c-'0')
+
+							if !angka {
+								fmt.Println("Masukkan Hanya Angka lebih dari 0")
+							} else if jumlah < 1 || jumlah > 50 {
+								fmt.Println("Jumlah melebihi stok/input tidak valid")
+								fmt.Println("Stok toko :", jumlah_kaos)
+							} else if jumlah_kaos < jumlah {
+								fmt.Println("Maaf Stok hanya Tersisa", jumlah_kaos)
+							} else {
+								jumlah_kaos = jumlah_kaos - jumlah
+								valid = true
 							}
 						}
-
-						if !angka {
-							fmt.Println("Masukkan Hanya Angka")
-						} else if jumlah < 1 || jumlah > 50 {
-							fmt.Println("Maaf Stok Tidak Tersedia Silahkan Isi kembali")
-						} else if jumlah_kaos < jumlah {
-							fmt.Println("Maaf Stok hanya Tersisa", jumlah_kaos)
-						} else if jumlah_kaos >= jumlah {
-							jumlah_kaos = jumlah_kaos - jumlah
-							break
-						}
+						harga = 145000
+						harga_total += harga * jumlah
+						daftar += fmt.Sprintf("Kaos x%d : Rp%d\n", jumlah, harga*jumlah)
+						fmt.Println("Harga Kaos: Rp", harga, "x", jumlah)
+						fmt.Println("Total Pesanan: Rp", harga_total)
 					}
-					harga = 145000
-					harga_total += harga * jumlah
-					daftar += fmt.Sprintf("Kaos x%d : Rp%d\n", jumlah, harga*jumlah)
-					fmt.Println("Harga Kaos: Rp", harga, "x", jumlah)
-					fmt.Println("Total Pesanan: Rp", harga_total)
 
 				} else if product == "sepatu" {
 					if jumlah_sepatu == 0 {
 						fmt.Println("Maaf Stok Sepatu Habis")
-						continue
-					}
-					for {
-						var teks string
-						fmt.Print("Jumlah (Isi Hanya Angka): ")
-						fmt.Scan(&teks)
+					} else {
+						valid := false
+						for !valid {
+							var teks string
+							fmt.Print("Jumlah (Isi Hanya Angka): ")
+							fmt.Scan(&teks)
 
-						angka := true
-						jumlah = 0
-						for _, c := range teks {
-							if c < '0' || c > '9' {
-								angka = false
-								break
+							angka := true
+							jumlah = 0
+							for i := 0; i < len(teks) && angka; i++ {
+								if teks[i] < '0' || teks[i] > '9' {
+									angka = false
+								} else if jumlah <= 50 {
+									jumlah = jumlah*10 + int(teks[i]-'0')
+								}
 							}
-							if jumlah <= 50 {
-								jumlah = jumlah*10 + int(c-'0')
+
+							if !angka {
+								fmt.Println("Masukkan Hanya Angka lebih dari 0")
+							} else if jumlah < 1 || jumlah > 50 {
+								fmt.Println("Jumlah melebihi stok/input tidak valid")
+								fmt.Println("Stok toko :", jumlah_sepatu)
+							} else if jumlah_sepatu < jumlah {
+								fmt.Println("Maaf Stok hanya Tersisa", jumlah_sepatu)
+							} else {
+								jumlah_sepatu = jumlah_sepatu - jumlah
+								valid = true
 							}
 						}
-
-						if !angka {
-							fmt.Println("Masukkan Hanya Angka")
-						} else if jumlah < 1 || jumlah > 50 {
-							fmt.Println("Maaf Stok Tidak Tersedia Silahkan Isi kembali")
-						} else if jumlah_sepatu < jumlah {
-							fmt.Println("Maaf Stok hanya Tersisa", jumlah_sepatu)
-						} else if jumlah_sepatu >= jumlah {
-							jumlah_sepatu = jumlah_sepatu - jumlah
-							break
-						}
+						harga = 630000
+						harga_total += harga * jumlah
+						daftar += fmt.Sprintf("Sepatu x%d : Rp%d\n", jumlah, harga*jumlah)
+						fmt.Println("Harga Sepatu: Rp", harga, "x", jumlah)
+						fmt.Println("Total Pesanan: Rp", harga_total)
 					}
-					harga = 630000
-					harga_total += harga * jumlah
-					daftar += fmt.Sprintf("Sepatu x%d : Rp%d\n", jumlah, harga*jumlah)
-					fmt.Println("Harga Sepatu: Rp", harga, "x", jumlah)
-					fmt.Println("Total Pesanan: Rp", harga_total)
 
-				} else {
+				} else if product != "selesai" {
 					fmt.Println("Produk Tidak Tersedia")
 				}
 			}
@@ -314,140 +312,149 @@ func main() {
 			fmt.Println("========================================")
 			fmt.Println("Daftar Produk Category Skincare Tersedia")
 			fmt.Println("========================================")
-			fmt.Println("1. Facewash    : Rp73.000")
-			fmt.Println("2. Moisturizer : Rp63.000")
-			fmt.Println("3. Sunscreen   : Rp54.000")
-	
-			for {
-				fmt.Print("Pilih Produk (ketik selesai untuk ganti kategori): ")
+			fmt.Println("1. Facewash   : Rp73.000")
+			fmt.Println("2. Moisturizer: Rp63.000")
+			fmt.Println("3. Sunscreen  : Rp54.000")
+
+			product = ""
+			for product != "selesai" {
+				fmt.Print("Masukkan Nama Produk (ketik selesai untuk ganti kategori): ")
 				fmt.Scan(&product)
 				product = strings.ToLower(product)
-				if product == "selesai" {
-					break
 
-				} else if product == "facewash" {
+				if product == "facewash" {
 					if jumlah_facewash == 0 {
 						fmt.Println("Maaf Stok Facewash Habis")
-						continue
-					}
-					for {
-						var teks string
-						fmt.Print("Jumlah (Isi Hanya Angka): ")
-						fmt.Scan(&teks)
+					} else {
+						valid := false
+						for !valid {
+							var teks string
+							fmt.Print("Jumlah (Isi Hanya Angka): ")
+							fmt.Scan(&teks)
 
-						angka := true
-						jumlah = 0
-						for _, c := range teks {
-							if c < '0' || c > '9' {
-								angka = false
-								break
+							angka := true
+							jumlah = 0
+							for i := 0; i < len(teks) && angka; i++ {
+								if teks[i] < '0' || teks[i] > '9' {
+									angka = false
+								} else if jumlah <= 50 {
+									jumlah = jumlah*10 + int(teks[i]-'0')
+								}
 							}
-							if jumlah <= 50 {
-								jumlah = jumlah*10 + int(c-'0')
+
+							if !angka {
+								fmt.Println("Masukkan Hanya Angka lebih dari 0")
+							} else if jumlah < 1 || jumlah > 50 {
+								fmt.Println("Jumlah melebihi stok/input tidak valid")
+								fmt.Println("Stok toko :", jumlah_facewash)
+							} else if jumlah_facewash < jumlah {
+								fmt.Println("Maaf Stok hanya Tersisa", jumlah_facewash)
+							} else {
+								jumlah_facewash = jumlah_facewash - jumlah
+								valid = true
 							}
 						}
-
-						if !angka {
-							fmt.Println("Masukkan Hanya Angka")
-						} else if jumlah < 1 || jumlah > 50 {
-							fmt.Println("Maaf Stok Tidak Tersedia Silahkan Isi kembali")
-						} else if jumlah_facewash < jumlah {
-							fmt.Println("Maaf Stok hanya Tersisa", jumlah_facewash)
-						} else if jumlah_facewash >= jumlah {
-							jumlah_facewash = jumlah_facewash - jumlah
-							break
-						}
+						harga = 73000
+						harga_total += harga * jumlah
+						daftar += fmt.Sprintf("Facewash x%d : Rp%d\n", jumlah, harga*jumlah)
+						fmt.Println("Harga Facewash: Rp", harga, "x", jumlah)
+						fmt.Println("Total Pesanan: Rp", harga_total)
 					}
-					harga = 73000
-					harga_total += harga * jumlah
-					daftar += fmt.Sprintf("Facewash x%d : Rp%d\n", jumlah, harga*jumlah)
-					fmt.Println("Harga Facewash: Rp", harga, "x", jumlah)
-					fmt.Println("Total Pesanan: Rp", harga_total)
 
 				} else if product == "moisturizer" {
 					if jumlah_moisturizer == 0 {
 						fmt.Println("Maaf Stok Moisturizer Habis")
-						continue
-					}
-					for {
-						var teks string
-						fmt.Print("Jumlah (Isi Hanya Angka): ")
-						fmt.Scan(&teks)
+					} else {
+						valid := false
+						for !valid {
+							var teks string
+							fmt.Print("Jumlah (Isi Hanya Angka): ")
+							fmt.Scan(&teks)
 
-						angka := true
-						jumlah = 0
-						for _, c := range teks {
-							if c < '0' || c > '9' {
-								angka = false
-								break
+							angka := true
+							jumlah = 0
+							for i := 0; i < len(teks) && angka; i++ {
+								if teks[i] < '0' || teks[i] > '9' {
+									angka = false
+								} else if jumlah <= 50 {
+									jumlah = jumlah*10 + int(teks[i]-'0')
+								}
 							}
-							if jumlah <= 50 {
-								jumlah = jumlah*10 + int(c-'0')
+
+							if !angka {
+								fmt.Println("Masukkan Hanya Angka lebih dari 0")
+							} else if jumlah < 1 || jumlah > 50 {
+								fmt.Println("Jumlah melebihi stok/input tidak valid")
+								fmt.Println("Stok toko :", jumlah_moisturizer)
+							} else if jumlah_moisturizer < jumlah {
+								fmt.Println("Maaf Stok hanya Tersisa", jumlah_moisturizer)
+							} else {
+								jumlah_moisturizer = jumlah_moisturizer - jumlah
+								valid = true
 							}
 						}
-
-						if !angka {
-							fmt.Println("Masukkan Hanya Angka")
-						} else if jumlah < 1 || jumlah > 50 {
-							fmt.Println("Maaf Stok Tidak Tersedia Silahkan Isi kembali")
-						} else if jumlah_moisturizer < jumlah {
-							fmt.Println("Maaf Stok hanya Tersisa", jumlah_moisturizer)
-						} else if jumlah_moisturizer >= jumlah {
-							jumlah_moisturizer = jumlah_moisturizer - jumlah
-							break
-						}
+						harga = 63000
+						harga_total += harga * jumlah
+						daftar += fmt.Sprintf("Moisturizer x%d : Rp%d\n", jumlah, harga*jumlah)
+						fmt.Println("Harga Moisturizer: Rp", harga, "x", jumlah)
+						fmt.Println("Total Pesanan: Rp", harga_total)
 					}
-					harga = 63000
-					harga_total += harga * jumlah
-					daftar += fmt.Sprintf("Moisturizer x%d : Rp%d\n", jumlah, harga*jumlah)
-					fmt.Println("Harga Moisturizer: Rp", harga, "x", jumlah)
-					fmt.Println("Total Pesanan: Rp", harga_total)
 
 				} else if product == "sunscreen" {
 					if jumlah_sunscreen == 0 {
 						fmt.Println("Maaf Stok Sunscreen Habis")
-						continue
-					}
-					for {
-						var teks string
-						fmt.Print("Jumlah (Isi Hanya Angka): ")
-						fmt.Scan(&teks)
+					} else {
+						valid := false
+						for !valid {
+							var teks string
+							fmt.Print("Jumlah (Isi Hanya Angka): ")
+							fmt.Scan(&teks)
 
-						angka := true
-						jumlah = 0
-						for _, c := range teks {
-							if c < '0' || c > '9' {
-								angka = false
-								break
+							angka := true
+							jumlah = 0
+							for i := 0; i < len(teks) && angka; i++ {
+								if teks[i] < '0' || teks[i] > '9' {
+									angka = false
+								} else if jumlah <= 50 {
+									jumlah = jumlah*10 + int(teks[i]-'0')
+								}
 							}
-							if jumlah <= 50 {
-								jumlah = jumlah*10 + int(c-'0')
+
+							if !angka {
+								fmt.Println("Masukkan Hanya Angka lebih dari 0")
+							} else if jumlah < 1 || jumlah > 50 {
+								fmt.Println("Jumlah melebihi stok/input tidak valid")
+								fmt.Println("Stok toko :", jumlah_sunscreen)
+							} else if jumlah_sunscreen < jumlah {
+								fmt.Println("Maaf Stok hanya Tersisa", jumlah_sunscreen)
+							} else {
+								jumlah_sunscreen = jumlah_sunscreen - jumlah
+								valid = true
 							}
 						}
-
-						if !angka {
-							fmt.Println("Masukkan Hanya Angka")
-						} else if jumlah < 1 || jumlah > 50 {
-							fmt.Println("Maaf Stok Tidak Tersedia Silahkan Isi kembali")
-						} else if jumlah_sunscreen < jumlah {
-							fmt.Println("Maaf Stok hanya Tersisa", jumlah_sunscreen)
-						} else if jumlah_sunscreen >= jumlah {
-							jumlah_sunscreen = jumlah_sunscreen - jumlah
-							break
-						}
+						harga = 54000
+						harga_total += harga * jumlah
+						daftar += fmt.Sprintf("Sunscreen x%d : Rp%d\n", jumlah, harga*jumlah)
+						fmt.Println("Harga Sunscreen: Rp", harga, "x", jumlah)
+						fmt.Println("Total Pesanan: Rp", harga_total)
 					}
-					harga = 54000
-					harga_total += harga * jumlah
-					daftar += fmt.Sprintf("Sunscreen x%d : Rp%d\n", jumlah, harga*jumlah)
-					fmt.Println("Harga Sunscreen: Rp", harga, "x", jumlah)
-					fmt.Println("Total Pesanan: Rp", harga_total)
 
-				} else {
+				} else if product != "selesai" {
 					fmt.Println("Produk Tidak Tersedia")
 				}
 			}
-		} else {
-			fmt.Println("Kategori Tidak Tersedia")
+		} else if category != "bayar" {
+			isAngka := true
+			for i := 0; i < len(category) && isAngka; i++ {
+				if category[i] < '0' || category[i] > '9' {
+					isAngka = false
+				}
+			}
+			if isAngka {
+				fmt.Println("masukan hanya huruf")
+			} else {
+				fmt.Println("Kategori Tidak Tersedia")
+			}
 		}
 	}
 
@@ -459,7 +466,7 @@ func main() {
 		fmt.Print(daftar)
 	}
 	fmt.Println("Total Pesanan: Rp", harga_total)
-    fmt.Println()
+	fmt.Println()
 	fmt.Println("Tersedia Voucher")
 	fmt.Println("1. Voucher Diskon 35% (Pembelian minimal Rp150.000)")
 	fmt.Println("2. Voucher Gratis Ongkir Reguler")
@@ -469,16 +476,22 @@ func main() {
 	fmt.Println("1. Reguler 2-3 hari        : Rp4.000")
 	fmt.Println("2. sameday sampai hari ini : Rp15.000")
 	fmt.Println("3. Instant 1-3 Jam         : Rp30.000")
-	fmt.Println("Pilih Ongkir yang Tersedia: ")
+	fmt.Println("Pilih Ongkir yang Tersedia (masukkan nama jenis ongkir): ")
 
 	if harga_total == 0 {
 		harga_ongkir = 0
 	} else {
-		for {
+		for ongkir != "reguler" && ongkir != "sameday" && ongkir != "instant" {
 			fmt.Scan(&ongkir)
 			ongkir = strings.ToLower(ongkir)
 			if ongkir == "reguler" || ongkir == "sameday" || ongkir == "instant" {
-				break
+				if ongkir == "reguler" {
+					harga_ongkir = 4000
+				} else if ongkir == "sameday" {
+					harga_ongkir = 15000
+				} else if ongkir == "instant" {
+					harga_ongkir = 30000
+				}
 			} else {
 				fmt.Println("Tipe Ongkir Tidak Tersedia")
 			}
@@ -493,12 +506,11 @@ func main() {
 	}
 	fmt.Println()
 
-	
 	if harga_total >= 150000 {
 		harga_voucher = harga_total * 35 / 100
 	} else {
-    harga_voucher = 0
-    fmt.Println("Voucher Diskon 35% Tidak Dapat Digunakan")
+		harga_voucher = 0
+		fmt.Println("Voucher Diskon 35% Tidak Dapat Digunakan")
 	}
 
 	if ongkir == "reguler" {
@@ -512,9 +524,9 @@ func main() {
 	fmt.Println("DAFTAR PEMBELIAN PRODUK")
 	fmt.Println("=======================")
 	fmt.Println(daftar)
-	fmt.Println("Harga Awal       : Rp",harga_total)
+	fmt.Println("Harga Awal       : Rp", harga_total)
 	fmt.Println("Harga Potongan   : Rp", harga_voucher)
 	fmt.Println("Biaya Ongkir     : Rp", harga_ongkir)
-	fmt.Println("Biaya Akhir      : Rp",harga_total_akhir)
+	fmt.Println("Biaya Akhir      : Rp", harga_total_akhir)
 	fmt.Println("=======================")
 }
